@@ -1,0 +1,200 @@
+body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    box-sizing: border-box;
+}
+
+.Home{
+    width: 100%;
+    height: 100vh;
+}
+
+.Page1{
+    width: 100%;
+    height: 100vh;
+    gap: 50px;
+    color: #fff;
+   background-image: linear-gradient(#020101,#3d0b0d);
+}
+
+.Page1 .spaceB{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    min-height: 300px;
+    color: transparent;
+}
+
+.Page1 .M1{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-style: italic;
+    font-size: smaller;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;
+    animation-name: FadeIn;
+    animation-duration: 12s;
+
+}
+
+@keyframes FadeIn{
+    from{opacity: 0;}
+    to{opacity: 1;}
+}
+
+.Page1 img{
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    height: 80px;
+    width: 80px;
+    animation-name: FadeIn;
+    animation-duration: 12s;
+}
+
+.Page1 .M2{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-style: italic;
+    font-size: x-small;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;
+    animation-name: FadeIn;
+    animation-duration: 12s;
+}
+
+
+
+
+.Page2{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(#3d0b0d,#53080E);
+}
+
+.Page2 .flip-card{
+    width: 350px;
+    height: 500px;
+    transform-style: preserve-3d;
+    transition: transform 5s;
+    cursor: pointer;
+}
+
+.flip-card:hover{
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,.flip-card-back{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+}
+
+.flip-card-front{
+   background-image:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url(PBL_center_left.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.flip-card-back{
+    background: #390404;
+    color: #fff;
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 10px;
+    padding: 0px 18px;
+}
+
+
+.Page2 .flip-card2{
+    width: 350px;
+    height: 500px;
+    transform-style: preserve-3d;
+    transition: transform 5s;
+    cursor: pointer;
+}
+
+.flip-card2:hover{
+    transform: rotateY(180deg);
+}
+
+.flip-card-front2,.flip-card-back2{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+}
+
+.flip-card-front2{
+   background-image:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url(PBL_center_right.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.flip-card-back2{
+    background: #390404;
+    color: #fff;
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 10px;
+    padding: 0px 18px;
+}
+
+
+
+
+
+.Page3{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(#53080e,#72090f);
+    overflow: hidden;
+    position: absolute;
+}
+
+.Page3 .slider{
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 10%;
+    left: calc(50%-100px);
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: autoRun 40s linear infinite;
+}
+
+@keyframes autoRun{
+    from{
+        transform: perspective(1000px) rotateX(-17deg) rotateY(0deg);
+    }to{
+        transform: perspective(1000px) rotateX(-17deg) rotateY(360deg);
+    }
+}
+
+.Page3 .slider .item{
+    position: absolute;
+    inset: 0 0 0 0;
+    transform: 
+        rotateY(calc((var(--position))*(360/var(--quantity))*1deg))
+        translateZ(500px);
+}
+
+.Page3 .slider .item img{
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+}
